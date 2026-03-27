@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MissionCtrl</title>
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header id="topbar">
+        <div class="logo">MISSIONCTRL</div>
+        <nav id="tabs">
+            <button class="tab active" data-view="home">Dashboard</button>
+            <button class="tab" data-view="grades">Grades</button>
+            <button class="tab" data-view="deadlines">Deadlines</button>
+            <button class="tab" data-view="screenshots">Screenshots</button>
+            <button class="tab" data-view="settings">Settings</button>
+        </nav>
+        <div class="topbar-right">
+            <span id="clock" class="mono"></span>
+            <button id="refresh-btn" title="R">Refresh</button>
+        </div>
+    </header>
+
+    <div id="alert-banner"></div>
+
+    <main>
+        <!-- HOME -->
+        <section id="view-home" class="view active">
+            <div id="quick-stats" class="stats-bar"></div>
+
+            <h2 class="section-title">Due Today</h2>
+            <div id="due-today" class="today-section"></div>
+
+            <h2 class="section-title">Coming Up</h2>
+            <div id="deadline-countdown" class="card-row"></div>
+
+            <h2 class="section-title">Performance</h2>
+            <div id="perf-chart-area">
+                <canvas id="perf-chart"></canvas>
+            </div>
+
+            <h2 class="section-title">Classes</h2>
+            <div id="class-overview" class="card-grid"></div>
+        </section>
+
+        <!-- GRADES -->
+        <section id="view-grades" class="view">
+            <div id="grade-class-filter" class="filter-bar"></div>
+            <div id="grade-chart-area">
+                <canvas id="grade-trend-chart"></canvas>
+            </div>
+            <div id="grade-cards"></div>
+        </section>
+
+        <!-- DEADLINES -->
+        <section id="view-deadlines" class="view">
+            <button class="add-task-btn" onclick="MC.toggleTaskForm()">+ Add Task</button>
+            <div id="task-form-area" class="task-form-area">
+                <div class="task-form">
+                    <input type="text" id="task-title" class="task-input" placeholder="Task title...">
+                    <div class="task-form-row">
+                        <select id="task-class" class="task-select">
+                            <option value="">Class (optional)</option>
+                        </select>
+                        <input type="date" id="task-due" class="task-input">
+                    </div>
+                    <div class="task-form-row">
+                        <button class="task-btn" onclick="MC.createTask()">Add</button>
+                        <button class="task-btn task-btn-secondary" onclick="MC.toggleTaskForm()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div id="deadline-class-filter" class="filter-bar"></div>
+                <div id="deadline-status-filter" class="filter-bar"></div>
+            </div>
+            <div id="deadline-list"></div>
+        </section>
+
+        <!-- SCREENSHOTS -->
+        <section id="view-screenshots" class="view">
+            <div id="screenshot-filter" class="filter-bar"></div>
+            <div id="screenshot-gallery" class="gallery-grid"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="view">
+            <h2 class="section-title">Credentials</h2>
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <div class="settings-card-header">ManageBac</div>
+                    <div class="settings-card-body">
+                        <label class="settings-label">Username</label>
+                        <input type="text" id="settings-mb-user" class="settings-input" placeholder="e.g. user@school.cn" autocomplete="off">
+                        <label class="settings-label">Password</label>
+                        <input type="password" id="settings-mb-pass" class="settings-input" placeholder="Enter new password" autocomplete="new-password">
+                        <div id="settings-mb-status" class="settings-status"></div>
+                    </div>
+                </div>
+                <div class="settings-card">
+                    <div class="settings-card-header">PowerSchool</div>
+                    <div class="settings-card-body">
+                        <label class="settings-label">Username</label>
+                        <input type="text" id="settings-ps-user" class="settings-input" placeholder="e.g. 20200302001" autocomplete="off">
+                        <label class="settings-label">Password</label>
+                        <input type="password" id="settings-ps-pass" class="settings-input" placeholder="Enter new password" autocomplete="new-password">
+                        <div id="settings-ps-status" class="settings-status"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">API Keys</h2>
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <div class="settings-card-header">Gemini API Key</div>
+                    <div class="settings-card-body">
+                        <input type="password" id="settings-gemini-key" class="settings-input" placeholder="AIza..." autocomplete="off">
+                    </div>
+                </div>
+                <div class="settings-card">
+                    <div class="settings-card-header">iCal Feed URL</div>
+                    <div class="settings-card-body">
+                        <input type="text" id="settings-ical-url" class="settings-input" placeholder="https://..." autocomplete="off">
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <button class="task-btn" onclick="MC.saveSettings()">Save</button>
+                <span id="settings-save-status" class="settings-save-msg"></span>
+            </div>
+        </section>
+    </main>
+
+    <div id="loading-overlay" class="hidden"><div class="spinner"></div></div>
+    <div id="toast-container"></div>
+
+    <script src="/static/js/charts.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

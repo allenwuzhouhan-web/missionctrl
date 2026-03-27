@@ -1,0 +1,9 @@
+watchdog
+google-genai
+python-dotenv
+requests
+icalendar
+playwright
+keyring
+thefuzz[speedup]
+flask
